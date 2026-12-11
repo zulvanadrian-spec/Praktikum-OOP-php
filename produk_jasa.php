@@ -2,8 +2,14 @@
 
 //panggil file PropertyConstant.php
 require('./Jasa.php');
+require('./VirtualAccount.php');
+require('./Qris.php');
+
 
 use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\VirtualAccount;
+use Pbo\Marketplace\Qris;
+
 
 // object
 $produk = new jasa();
@@ -34,4 +40,4 @@ echo "<br>";
 echo "<br> Total harga setelah pajak:". "Rp.". $produk->total();
 
 echo "<br>";
-echo "Metode Pembayaran : ". $produk->payment('qris');
+echo "Metode Pembayaran : ". $produk->payment(new Qris());
